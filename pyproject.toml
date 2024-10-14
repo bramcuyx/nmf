@@ -1,0 +1,21 @@
+[tool.poetry]
+name = "nmf"
+version = "0.1.0"
+description = ""
+authors = ["Bram Cuyx <bram.cuyx@vliz.be>"]
+readme = "README.md"
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.10"
+jax = "^0.4.34"
+matplotlib = "^3.9.2"
+scipy = "^1.14.1"
+soundfile = "^0.12.1"
+ipykernel = "^6.29.5"
+ipympl = "^0.9.4"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
