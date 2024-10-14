@@ -1,6 +1,6 @@
 import jax
 import jax.numpy as jnp
-import numpy.random as nprS
+import numpy.random as npr
 npr.seed(42)
 
 @jax.jit
