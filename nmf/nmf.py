@@ -1,6 +1,7 @@
 import jax
 import jax.numpy as jnp
-import numpy.random as npr
+import numpy.random as nprS
+npr.seed(42)
 
 @jax.jit
 def update_G(B, G, X, alpha, beta):
