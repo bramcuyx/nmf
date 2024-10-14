@@ -21,7 +21,7 @@ def update_G(B, G, X, alpha, beta):
     onesmat = jnp.ones_like(G)
     grad_s_pos =jnp.asarray([onesmat[i,:]/jnp.sqrt(1/L*jnp.sum(G[i,:]**2)) for i in range(G.shape[0])])
     grad_s_neg = jnp.sqrt(L)* jnp.asarray([G[i,:]*jnp.sum(G[i,:])/(jnp.sum(G[i,:]**2))**(3/2) for i in range(G.shape[0])])
-        
+    
     grad_pos = grad_r_pos + alpha*grad_t_pos + beta*grad_s_pos
     grad_neg = grad_r_neg + alpha*grad_t_neg + beta*grad_s_neg
     G_updated = G * grad_neg / grad_pos
@@ -32,7 +32,6 @@ def update_B(B, G, X):
     update = X/(B@G)@(G.T)/(jnp.ones_like(X)@G.T)
     return B*update
 
-@jax.jit
 def nmf_approximation(spectrogram, rank=25, maxiter=500, alpha = 1e-2, beta = 1e-8):
     # Initialize the dictionary and the activation matrix using a random initialization
     B = jnp.abs(npr.rand(spectrogram.shape[0], rank))
